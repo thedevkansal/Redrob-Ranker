@@ -1,0 +1,9 @@
+# Data: the 100K candidate pool is distributed by the organizers, not the repo
+candidates.jsonl
+candidates.jsonl.gz
+
+__pycache__/
+*.pyc
+.venv/
+venv/
+.streamlit/secrets.toml
