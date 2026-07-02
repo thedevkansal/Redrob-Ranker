@@ -11,6 +11,8 @@ pinned: false
 
 # Redrob Candidate Ranker
 
+**Team:** Rookies &nbsp;|&nbsp; **GitHub:** [thedevkansal/Redrob-Ranker](https://github.com/thedevkansal/Redrob-Ranker) &nbsp;|&nbsp; **Sandbox:** [HuggingFace Space](https://huggingface.co/spaces/thedevkansal/redrob-ranker)
+
 Rule-based, CPU-only ranking pipeline for the Redrob Hackathon (Intelligent
 Candidate Discovery & Ranking Challenge). Ranks 100K candidate profiles against
 the Senior AI Engineer JD and produces the top-100 submission CSV.
@@ -82,6 +84,8 @@ The weighted sum is then multiplied by:
   excluded entirely.
 
 ## Sandbox
+
+Live demo: [huggingface.co/spaces/thedevkansal/redrob-ranker](https://huggingface.co/spaces/thedevkansal/redrob-ranker)
 
 `app.py` is a Streamlit app that runs the same pipeline on a small candidate
 sample (upload or bundled demo) and offers the ranked CSV for download:

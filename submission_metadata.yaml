@@ -4,24 +4,27 @@
 # ============================================================================
 # Team identity
 # ============================================================================
-team_name: "TODO-your-team-name"
+team_name: "Rookies"
 
 primary_contact:
-  name: "TODO Full Name"
-  email: "TODO primary@example.com"
-  phone: "+91-TODO"
+  name: "Dev Kansal"
+  email: "devkansal24024@gmail.com"
+  phone: "+91-9897483104"
 
 team_members:
-  - name: "TODO Member 1 Full Name"
-    email: "TODO member1@example.com"
+  - name: "Dev Kansal"
+    email: "devkansal24024@gmail.com"
+    role: "ML Engineer"
+  - name: "Umang Goyal"
+    email: "umanggoyal122104@gmail.com"
     role: "ML Engineer"
 
 # ============================================================================
 # Code and reproducibility
 # ============================================================================
-github_repo: "https://github.com/TODO_USERNAME/redrob-ranker"
+github_repo: "https://github.com/thedevkansal/Redrob-Ranker"
 
-sandbox_link: "https://TODO-your-app.streamlit.app"
+sandbox_link: "https://huggingface.co/spaces/thedevkansal/redrob-ranker"
 # Streamlit sandbox (app.py in this repo). Accepts a small candidate sample
 # via upload or the bundled demo sample and produces a ranked CSV.
 
