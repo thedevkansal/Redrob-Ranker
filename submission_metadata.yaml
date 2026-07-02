@@ -1,0 +1,84 @@
+# Redrob Hackathon — Submission Metadata
+# Fill in the placeholders marked TODO before uploading via the portal.
+
+# ============================================================================
+# Team identity
+# ============================================================================
+team_name: "TODO-your-team-name"
+
+primary_contact:
+  name: "TODO Full Name"
+  email: "TODO primary@example.com"
+  phone: "+91-TODO"
+
+team_members:
+  - name: "TODO Member 1 Full Name"
+    email: "TODO member1@example.com"
+    role: "ML Engineer"
+
+# ============================================================================
+# Code and reproducibility
+# ============================================================================
+github_repo: "https://github.com/TODO_USERNAME/redrob-ranker"
+
+sandbox_link: "https://TODO-your-app.streamlit.app"
+# Streamlit sandbox (app.py in this repo). Accepts a small candidate sample
+# via upload or the bundled demo sample and produces a ranked CSV.
+
+reproduce_command: "python rank.py --candidates ./candidates.jsonl --out ./submission.csv"
+# Runs end-to-end in ~70 seconds on a laptop CPU, no network, well under 16GB.
+
+# ============================================================================
+# Compute environment
+# ============================================================================
+compute:
+  platform: "Windows laptop"
+  cpu_cores: 8
+  ram_gb: 16
+  python_version: "3.12"
+  os: "Windows 11"
+  uses_gpu_for_inference: false
+  has_network_during_ranking: false
+  pre_computation_required: false
+  pre_computation_time_minutes: 0
+
+# ============================================================================
+# AI tools declaration
+# ============================================================================
+ai_tools_used:
+  - "Cursor"
+  - "Claude"
+
+ai_usage_summary: |
+  Used Cursor (with Claude) for code scaffolding, architecture discussion, and
+  iteration on the rule-based scorer. All scoring rules, weights, and trap
+  handling were designed and tuned by the team against the JD and dataset
+  documentation. No candidate data was sent to any hosted LLM; the ranking
+  step itself makes no network or LLM calls.
+
+# ============================================================================
+# Approach summary
+# ============================================================================
+methodology_summary: |
+  Rule-based two-pass ranker with explicit reasoning capture. Pass 1 streams
+  all 100K candidates through a multi-factor scorer — skill-group coverage
+  (with an endorsement-and-duration trust multiplier that defeats keyword
+  stuffing), title/career relevance with a plain-language production-evidence
+  scan (rescuing Tier-5 profiles), 5-9 yr experience band, location, and
+  education tier — multiplied by a behavioral-signal modifier built from
+  activity recency, recruiter response rate, notice period, and GitHub
+  activity. A bounded heap keeps the best 400. Pass 2 adds TF-IDF cosine
+  similarity to the JD text, filters honeypots via hard profile-consistency
+  checks (expert skills with zero usage, impossible experience claims, date
+  contradictions), and writes the top 100 with fact-grounded, non-templated
+  reasoning per row. Runtime is ~70 seconds on CPU for 100K candidates.
+
+# ============================================================================
+# Declarations
+# ============================================================================
+declarations:
+  read_submission_spec: true
+  code_is_original_work: true
+  no_collusion: true
+  honeypot_check_done: true
+  reproduction_tested: true
